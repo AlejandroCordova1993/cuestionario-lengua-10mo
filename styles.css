@@ -1,0 +1,333 @@
+:root {
+    --primary: #2c3e50;
+    --accent: #3498db;
+    --muted: #6c757d;
+    --success: #28a745;
+    --success-bg: #d4edda;
+    --success-border: #c3e6cb;
+    --error: #dc3545;
+    --error-bg: #f8d7da;
+    --error-border: #f5c6cb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    color: #1f2933;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 18px;
+    padding: 40px;
+    box-shadow: 0 15px 60px rgba(44, 62, 80, 0.15);
+}
+
+header {
+    text-align: center;
+    border-bottom: 1px solid #e1e4e8;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+h1 {
+    margin: 0 0 10px 0;
+    color: var(--primary);
+}
+
+.subtitle {
+    margin: 0;
+    color: var(--muted);
+}
+
+.instrucciones {
+    background: #e8f4fd;
+    border-left: 5px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-top: 16px;
+    font-size: 0.95rem;
+}
+
+.progreso {
+    background: #f7f9fb;
+    border: 1px solid #e1e4e8;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 30px;
+}
+
+.progreso-texto {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.barra-progreso {
+    margin-top: 12px;
+    height: 10px;
+    background: #dce4ef;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.barra-progreso span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.3s ease;
+}
+
+.bloque-header {
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    margin: 40px 0 20px;
+    font-size: 1.1rem;
+    box-shadow: 0 10px 20px rgba(44, 62, 80, 0.2);
+}
+
+.pregunta-card {
+    border: 1px solid #e1e4e8;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 22px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pregunta-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 12px 30px rgba(52, 152, 219, 0.15);
+}
+
+.enunciado {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    color: var(--primary);
+}
+
+.opciones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+button.opcion {
+    border: 2px solid #e9ecef;
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.1s;
+}
+
+button.opcion:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: #eef6ff;
+    transform: translateY(-1px);
+}
+
+button.opcion:disabled {
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+.btn-correcto {
+    background: var(--success-bg) !important;
+    border-color: var(--success) !important;
+    color: #155724 !important;
+    font-weight: 700;
+}
+
+.btn-incorrecto {
+    background: var(--error-bg) !important;
+    border-color: var(--error) !important;
+    color: #721c24 !important;
+    text-decoration: line-through;
+}
+
+.feedback {
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-weight: 500;
+    display: none;
+}
+
+.feedback.correcto {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: #155724;
+}
+
+.feedback.incorrecto {
+    background: var(--error-bg);
+    border-color: var(--error-border);
+    color: #721c24;
+}
+
+.explicacion {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-left: 3px solid var(--accent);
+    background: #f3f7fb;
+    border-radius: 8px;
+}
+
+.toggle-explicacion {
+    margin-top: 10px;
+    background: transparent;
+    border: none;
+    color: var(--accent);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+}
+
+.toggle-explicacion:hover {
+    text-decoration: underline;
+}
+
+.resultado {
+    margin-top: 40px;
+    border: 2px solid var(--accent);
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.puntaje-grande {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 20px 0 10px;
+}
+
+#mensaje-final {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+#detalle-bloques {
+    margin-top: 20px;
+    text-align: left;
+}
+
+#detalle-bloques ul {
+    padding-left: 18px;
+}
+
+#detalle-bloques li {
+    margin-bottom: 6px;
+}
+
+.sugerencia {
+    font-size: 0.9rem;
+    color: var(--primary);
+    margin-top: 4px;
+}
+
+.sugerencia a {
+    color: var(--accent);
+}
+
+.sugerencia.exito {
+    color: var(--success);
+}
+
+.nota-puntaje {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-style: italic;
+}
+
+.acciones-finales {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.acciones-finales button {
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+}
+
+.acciones-finales button:nth-child(2) {
+    background: var(--primary);
+}
+
+.acciones-cabecera {
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+}
+
+.acciones-cabecera button {
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #fff;
+    background: var(--accent);
+    box-shadow: 0 6px 15px rgba(52, 152, 219, 0.35);
+    cursor: pointer;
+}
+
+.sin-js {
+    margin-top: 20px;
+    padding: 15px;
+    background: var(--error-bg);
+    border: 1px solid var(--error-border);
+    border-radius: 10px;
+    text-align: center;
+}
+
+@media print {
+    body {
+        background: #fff;
+    }
+
+    .container {
+        box-shadow: none;
+        padding: 0;
+    }
+
+    .acciones-finales,
+    .progreso,
+    header,
+    .toggle-explicacion {
+        display: none;
+    }
+
+    .pregunta-card {
+        border: none;
+    }
+}
